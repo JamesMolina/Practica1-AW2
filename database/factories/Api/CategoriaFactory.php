@@ -1,0 +1,22 @@
+<?php
+
+namespace Database\Factories\Api;
+
+use App\Models\Categoria;
+use Illuminate\Database\Eloquent\Factories\Factory;
+
+/**
+ * @extends \Illuminate\Database\Eloquent\Factories\Factory<\App\Models\Api\Categoria>
+ */
+class CategoriaFactory extends Factory
+{
+    protected $model = Categoria::class;
+    public function definition(): array
+    {
+        return [
+            'nombre' => $this->faker->unique()->words(2, true),
+            'descripcion' => $this->faker->sentence(),
+            'activa' => $this->faker->boolean(90),
+        ];
+    }
+}
